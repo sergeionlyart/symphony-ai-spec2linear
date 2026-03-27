@@ -1,22 +1,22 @@
 ---
 service_name: short-link-service
-team_key: CORE
-repo: git@github.com:org/short-link-service.git
+team_key: DEMO
+repo: https://github.com/example/short-link-service
 project_priority: high
 project_status: Planned
 tags:
   - backend
   - fastapi
   - postgresql
-  - internal-tools
+  - demo
 symphony_profile: default
 ---
 
-# Техническое задание: Short Link Service
+# Public benchmark spec: Short Link Service
 
 ## 1. Назначение
 
-Нужно разработать простой внутренний микросервис для создания коротких ссылок на внутренние документы и сервисы компании.
+Нужно разработать небольшой демонстрационный сервис для создания коротких ссылок на документацию, runbooks и сервисные страницы.
 
 Сервис должен позволять:
 - создавать короткую ссылку по длинному URL;
@@ -28,7 +28,7 @@ symphony_profile: default
 
 ## 2. Цель сервиса
 
-Сократить ручную работу с длинными внутренними ссылками и дать команде простой HTTP API для их хранения и использования.
+Сократить ручную работу с длинными ссылками и дать команде простой HTTP API для их хранения и использования в demo-сценариях.
 
 Сервис не должен решать задачи полноценной аналитики, пользовательских кабинетов или сложного управления доступом. Его задача — быть небольшим, понятным и быстро реализуемым микросервисом.
 
@@ -108,7 +108,7 @@ symphony_profile: default
 Ошибки:
 - `400 Bad Request` — невалидный URL;
 - `401 Unauthorized` — отсутствует или неверный API key;
-- `500 Internal Server Error` — внутренняя ошибка.
+- `500 Internal Server Error` — ошибка сервиса.
 
 ### 5.2. Получение информации о ссылке
 

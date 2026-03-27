@@ -62,8 +62,8 @@ FIXTURE_ROOT = (
 SHORT_LINK_SPEC_PATH = (
     REPOSITORY_ROOT
     / "docs"
-    / "plan+Linear"
-    / "test_spec_internal_short_link_service.md"
+    / "reference/spec2linear"
+    / "short-link-service.benchmark.md"
 )
 
 
@@ -1471,8 +1471,8 @@ def test_benchmark_openai_accepts_fixtures_backend_and_enforces_release_gate(
     smoke_spec_path = (
         REPOSITORY_ROOT
         / "docs"
-        / "plan+Linear"
-        / "test_spec_internal_short_link_service_smoke.md"
+        / "reference/spec2linear"
+        / "short-link-service.smoke.md"
     )
     corpus_path.write_text(
         "\n".join(

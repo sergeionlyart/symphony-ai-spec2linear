@@ -92,7 +92,7 @@ The user message will contain one JSON object with fields similar to:
       "handoff_state": "Human Review"
     },
     "organization_defaults": {
-      "team_key": "CORE",
+      "team_key": "DEMO",
       "label_groups": ["type/*", "exec/*", "area/*"]
     }
   }

@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -37,6 +37,6 @@ jobs:
         run: |
           . .venv/bin/activate
           python -m symphony_ai.spec2linear.cli benchmark-openai \
-            --config docs/plan+Linear/spec2linear_benchmark_config.template.yaml \
-            --corpus docs/plan+Linear/spec2linear_pr_gate_corpus.yaml \
+            --config docs/reference/spec2linear/spec2linear_benchmark_config.template.yaml \
+            --corpus docs/reference/spec2linear/spec2linear_pr_gate_corpus.yaml \
             --enforce-release-gate

@@ -126,7 +126,7 @@ Source of truth — канонический JSON-документ `ProjectPlan`
 ```yaml
 ---
 service_name: billing-service
-team_key: CORE
+team_key: DEMO
 repo: git@github.com:org/billing-service.git
 project_priority: high
 project_status: planned
@@ -206,12 +206,12 @@ LLM работает не в один проход, а в несколько.
 ```json
 {
   "schema_version": "1.0",
-  "import_key": "svc-billing-2026-03-19-01",
+  "import_key": "demo-billing-public-example",
   "spec_sha256": "...",
   "project": {
     "title": "Billing Service",
     "description_md": "...",
-    "team_key": "CORE",
+    "team_key": "DEMO",
     "priority": 2,
     "status_name": "Planned",
     "tags": ["backend", "payments"]

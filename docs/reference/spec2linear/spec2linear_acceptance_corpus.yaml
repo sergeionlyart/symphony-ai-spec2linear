@@ -1,0 +1,4 @@
+specs:
+  - docs/reference/spec2linear/short-link-service.benchmark.md
+  - docs/reference/spec2linear/short-link-service.smoke.md
+  - examples/short-link-service/spec.md

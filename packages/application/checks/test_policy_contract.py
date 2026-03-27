@@ -1275,8 +1275,8 @@ def test_parse_spec_classifies_smoke_runtime_prelude_as_constraint() -> None:
     spec_path = (
         Path(__file__).resolve().parents[3]
         / "docs"
-        / "plan+Linear"
-        / "test_spec_internal_short_link_service_smoke.md"
+        / "reference/spec2linear"
+        / "short-link-service.smoke.md"
     )
 
     parsed = parse_spec(spec_path.read_text(encoding="utf-8"))

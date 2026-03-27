@@ -97,10 +97,10 @@ Pass A ничего не планирует и не генерирует зад�
   },
   "front_matter": {
     "service_name": "billing-service",
-    "team_key": "CORE"
+    "team_key": "DEMO"
   },
   "organization_defaults": {
-    "team_key": "CORE"
+    "team_key": "DEMO"
   },
   "spec_md": "# Billing service\n..."
 }
@@ -136,7 +136,7 @@ Pass A ничего не планирует и не генерирует зад�
     "handoff_state": "Human Review"
   },
   "organization_defaults": {
-    "team_key": "CORE"
+    "team_key": "DEMO"
   }
 }
 ```
@@ -541,7 +541,7 @@ The user message will contain one JSON object with fields similar to:
     "handoff_state": "Human Review"
   },
   "organization_defaults": {
-    "team_key": "CORE",
+    "team_key": "DEMO",
     "label_groups": ["type/*", "exec/*", "area/*"]
   }
 }

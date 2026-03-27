@@ -20,7 +20,7 @@ bash tools/ci/local-checks.sh
 
 The root repository now uses a `uv` workspace and lockfile. Local bootstrap and CI share the same install path via `uv sync --group dev`.
 
-For optional live dry-runs against a disposable target, use the dedicated smoke spec `docs/plan+Linear/test_spec_internal_short_link_service_smoke.md` together with a config that sets:
+For optional live dry-runs against a disposable target, use the dedicated smoke spec `docs/reference/spec2linear/short-link-service.smoke.md` together with a config that sets:
 
 - `linear.team_key` to the dedicated disposable smoke team;
 - `linear.disposable_team_keys` to an explicit allowlist containing that same team;

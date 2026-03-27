@@ -69,7 +69,7 @@ openai:
 
 linear:
   endpoint: https://api.linear.app/graphql
-  team_key: CORE
+  team_key: DEMO
   project_status_name: Planned
   active_issue_states: [Todo, In Progress]
   handoff_state: Human Review
@@ -117,12 +117,12 @@ import:
 ```json
 {
   "run_id": "2026-03-19T12-00-00Z",
-  "import_key": "svc-billing-20260319-01",
+  "import_key": "demo-billing-public-example",
   "spec_sha256": "...",
   "linear": {
     "project_id": "...",
     "project_slug": "...",
-    "team_key": "CORE",
+    "team_key": "DEMO",
     "active_states": ["Todo", "In Progress"],
     "handoff_state": "Human Review"
   }

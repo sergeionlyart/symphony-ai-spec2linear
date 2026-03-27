@@ -14,8 +14,8 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 CONTROL_SPEC_PATH = (
     REPOSITORY_ROOT
     / "docs"
-    / "plan+Linear"
-    / "test_spec_internal_short_link_service_smoke.md"
+    / "reference/spec2linear"
+    / "short-link-service.smoke.md"
 )
 
 

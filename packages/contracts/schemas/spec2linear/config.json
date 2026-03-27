@@ -364,7 +364,7 @@
           "$ref": "#/$defs/OpenAIPassProfiles"
         },
         "prompt_dir": {
-          "default": "docs/plan+Linear",
+          "default": "docs/reference/spec2linear",
           "format": "path",
           "title": "Prompt Dir",
           "type": "string"

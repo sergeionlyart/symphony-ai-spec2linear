@@ -84,7 +84,7 @@ class OpenAISettings(StrictModel):
     max_pass_c_workers: int = 4
     enable_issue_polish: bool = False
     max_output_tokens: int | None = None
-    prompt_dir: Path = Path("docs/plan+Linear")
+    prompt_dir: Path = Path("docs/reference/spec2linear")
     store: bool = False
     pass_profiles: OpenAIPassProfiles = Field(default_factory=OpenAIPassProfiles)
 

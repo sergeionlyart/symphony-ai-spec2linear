@@ -54,7 +54,7 @@ Main capabilities:
 - fixture backend for deterministic demo runs;
 - OpenAI backend for real planning runs;
 - Linear integration for live provisioning;
-- CI checks and smoke automation.
+- CI checks and curated benchmark/reference materials.
 
 ## Requirements
 
@@ -178,8 +178,8 @@ Benchmark gate example:
 
 ```bash
 spec2linear benchmark-openai \
-  --config docs/plan+Linear/spec2linear_benchmark_config.template.yaml \
-  --corpus docs/plan+Linear/spec2linear_pr_gate_corpus.yaml \
+  --config docs/reference/spec2linear/spec2linear_benchmark_config.template.yaml \
+  --corpus docs/reference/spec2linear/spec2linear_pr_gate_corpus.yaml \
   --enforce-release-gate
 ```
 

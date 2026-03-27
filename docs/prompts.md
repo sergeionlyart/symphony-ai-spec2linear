@@ -53,7 +53,7 @@ The split improves:
 
 ## Where prompts live
 
-Prompt files currently live under `docs/plan+Linear/` and are referenced by the OpenAI integration.
+Prompt files currently live under `docs/reference/spec2linear/` and are referenced by the OpenAI integration.
 
 ## Important note
 

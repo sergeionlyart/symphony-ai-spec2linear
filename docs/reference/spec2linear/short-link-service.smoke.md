@@ -1,23 +1,23 @@
 ---
 service_name: short-link-service
-repo: git@github.com:org/short-link-service.git
+repo: https://github.com/example/short-link-service
 project_priority: high
 project_status: Planned
 tags:
   - backend
   - fastapi
   - postgresql
-  - internal-tools
+  - demo
 symphony_profile: default
 ---
 
-# Техническое задание: Short Link Service Smoke
+# Public smoke spec: Short Link Service
 
-Этот smoke-spec повторяет целевой контрольный сценарий для `spec2linear`, но намеренно не фиксирует `team_key` во front matter. Команда для live smoke должна задаваться только через `config.live.yaml`, чтобы прогон шел в заранее согласованную disposable Linear team.
+Этот smoke spec повторяет контрольный публичный сценарий для `spec2linear`, но намеренно не фиксирует `team_key` во front matter. Команда для live smoke должна задаваться только через внешний config, чтобы прогон шел в отдельно согласованный disposable target.
 
 ## Назначение
 
-Нужно разработать внутренний сервис коротких ссылок для внутренних документов и сервисов компании.
+Нужно разработать демонстрационный сервис коротких ссылок для документации, runbooks и сервисных страниц.
 
 Сервис должен:
 - создавать короткую ссылку по длинному URL;
