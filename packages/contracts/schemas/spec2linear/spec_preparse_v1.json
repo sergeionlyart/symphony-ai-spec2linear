@@ -1,0 +1,159 @@
+{
+  "$defs": {
+    "SpecPreparseSectionV1": {
+      "additionalProperties": false,
+      "properties": {
+        "bullets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Bullets",
+          "type": "array"
+        },
+        "category": {
+          "enum": [
+            "purpose",
+            "scope",
+            "out_of_scope",
+            "api",
+            "data",
+            "integration",
+            "nfr",
+            "security",
+            "deployment",
+            "testing",
+            "constraint",
+            "assumption",
+            "open_question",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "classification_basis": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Classification Basis",
+          "type": "array"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "normalized_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalized Title"
+        },
+        "section_id": {
+          "title": "Section Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section_id",
+        "title",
+        "category",
+        "content"
+      ],
+      "title": "SpecPreparseSectionV1",
+      "type": "object"
+    },
+    "SpecRequirementV1": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "purpose",
+            "scope",
+            "out_of_scope",
+            "api",
+            "data",
+            "integration",
+            "nfr",
+            "security",
+            "deployment",
+            "testing",
+            "constraint",
+            "assumption",
+            "open_question",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Keywords",
+          "type": "array"
+        },
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "source_section_id": {
+          "title": "Source Section Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "category",
+        "source_section_id",
+        "text"
+      ],
+      "title": "SpecRequirementV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "category_distribution": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Category Distribution",
+      "type": "object"
+    },
+    "requirements": {
+      "items": {
+        "$ref": "#/$defs/SpecRequirementV1"
+      },
+      "title": "Requirements",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/SpecPreparseSectionV1"
+      },
+      "title": "Sections",
+      "type": "array"
+    }
+  },
+  "title": "SpecPreparseV1",
+  "type": "object"
+}

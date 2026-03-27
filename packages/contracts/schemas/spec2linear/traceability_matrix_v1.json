@@ -1,0 +1,123 @@
+{
+  "$defs": {
+    "TraceabilityRequirementLinkV1": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "coverage_status": {
+          "default": "uncovered",
+          "enum": [
+            "covered",
+            "uncovered"
+          ],
+          "title": "Coverage Status",
+          "type": "string"
+        },
+        "epic_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Epic Ids",
+          "type": "array"
+        },
+        "issue_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Issue Ids",
+          "type": "array"
+        },
+        "milestone_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Milestone Ids",
+          "type": "array"
+        },
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "category",
+        "text"
+      ],
+      "title": "TraceabilityRequirementLinkV1",
+      "type": "object"
+    },
+    "TraceabilityTaskLinkV1": {
+      "additionalProperties": false,
+      "properties": {
+        "issue_id": {
+          "title": "Issue Id",
+          "type": "string"
+        },
+        "requirement_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requirement Ids",
+          "type": "array"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issue_id",
+        "title"
+      ],
+      "title": "TraceabilityTaskLinkV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "links": {
+      "items": {
+        "$ref": "#/$defs/TraceabilityRequirementLinkV1"
+      },
+      "title": "Links",
+      "type": "array"
+    },
+    "orphan_issue_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Orphan Issue Ids",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "task_links": {
+      "items": {
+        "$ref": "#/$defs/TraceabilityTaskLinkV1"
+      },
+      "title": "Task Links",
+      "type": "array"
+    },
+    "uncovered_requirement_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Uncovered Requirement Ids",
+      "type": "array"
+    }
+  },
+  "title": "TraceabilityMatrixV1",
+  "type": "object"
+}

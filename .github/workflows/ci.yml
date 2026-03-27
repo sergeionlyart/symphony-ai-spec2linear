@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install uv
+          UV_PROJECT_ENVIRONMENT=.venv python -m uv sync --group dev
+
+      - name: Local Checks
+        run: |
+          . .venv/bin/activate
+          bash tools/ci/local-checks.sh
+
+      - name: Semantic Benchmark Gate
+        env:
+          OPENAI_API_KEY: test-openai
+          LINEAR_API_KEY: test-linear
+          SOURCE_REPO_URL: https://example.invalid/repo.git
+        run: |
+          . .venv/bin/activate
+          python -m symphony_ai.spec2linear.cli benchmark-openai \
+            --config docs/plan+Linear/spec2linear_benchmark_config.template.yaml \
+            --corpus docs/plan+Linear/spec2linear_pr_gate_corpus.yaml \
+            --enforce-release-gate

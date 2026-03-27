@@ -1,0 +1,77 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "attempt_budget_left": {
+      "default": 0,
+      "title": "Attempt Budget Left",
+      "type": "integer"
+    },
+    "decision": {
+      "enum": [
+        "continue",
+        "repair",
+        "retry",
+        "reapply",
+        "escalate",
+        "refuse"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "details": {
+      "additionalProperties": true,
+      "title": "Details",
+      "type": "object"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "phase_name": {
+      "title": "Phase Name",
+      "type": "string"
+    },
+    "reason_class": {
+      "enum": [
+        "quality",
+        "policy",
+        "verification",
+        "transport",
+        "config",
+        "external",
+        "unknown"
+      ],
+      "title": "Reason Class",
+      "type": "string"
+    },
+    "reason_code": {
+      "title": "Reason Code",
+      "type": "string"
+    },
+    "retryable": {
+      "default": false,
+      "title": "Retryable",
+      "type": "boolean"
+    },
+    "safe_to_continue": {
+      "default": false,
+      "title": "Safe To Continue",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "phase_name",
+    "decision",
+    "reason_code",
+    "reason_class",
+    "message"
+  ],
+  "title": "PhaseDecisionV1",
+  "type": "object"
+}

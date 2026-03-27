@@ -1,0 +1,58 @@
+openai:
+  model: gpt-5.4
+  reasoning_effort: high
+  timeout_seconds: 180
+  max_retries: 2
+  pass_profiles:
+    pass_a:
+      timeout_seconds: 900
+      max_retries: 0
+      max_output_tokens: 120000
+      budget:
+        warn_estimated_input_tokens: 150000
+        fail_estimated_input_tokens: 180000
+      timeout_fallback:
+        reasoning_effort: medium
+        timeout_seconds: 900
+        max_retries: 0
+        max_output_tokens: 60000
+    pass_b:
+      timeout_seconds: 900
+      max_retries: 1
+      max_output_tokens: 120000
+      budget:
+        warn_estimated_input_tokens: 150000
+        fail_estimated_input_tokens: 180000
+      timeout_fallback:
+        reasoning_effort: medium
+        timeout_seconds: 900
+        max_retries: 0
+        max_output_tokens: 60000
+    pass_d:
+      timeout_seconds: 900
+      max_retries: 0
+      timeout_fallback:
+        reasoning_effort: medium
+        timeout_seconds: 900
+        max_retries: 0
+
+linear:
+  team_key: DEMO
+  disposable_team_keys: [DEMO]
+  disposable_team_approval_path: ./examples/short-link-service/approvals/disposable-team-approval.template.yaml
+  project_status_name: Planned
+  active_issue_states: [Todo, In Progress]
+  handoff_state: Human Review
+
+storage:
+  dsn: ./.spec2linear/examples/short-link-service/spec2linear.db
+  runs_root: ./.spec2linear/examples/short-link-service/runs
+
+import:
+  dry_run_default: true
+  max_milestones: 8
+  max_issues: 80
+
+pipeline:
+  backend: openai
+  fixtures_root: packages/application/fixtures/llm

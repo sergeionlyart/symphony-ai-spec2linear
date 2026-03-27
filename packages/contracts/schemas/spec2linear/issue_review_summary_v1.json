@@ -1,0 +1,110 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "acceptance_criteria": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Acceptance Criteria",
+      "type": "array"
+    },
+    "deliverable": {
+      "title": "Deliverable",
+      "type": "string"
+    },
+    "dependencies": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "done_when": {
+      "title": "Done When",
+      "type": "string"
+    },
+    "eligibility_status": {
+      "enum": [
+        "eligible",
+        "needs_human",
+        "blocked"
+      ],
+      "title": "Eligibility Status",
+      "type": "string"
+    },
+    "execution_mode": {
+      "enum": [
+        "agent",
+        "human"
+      ],
+      "title": "Execution Mode",
+      "type": "string"
+    },
+    "issue_local_blockers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Issue Local Blockers",
+      "type": "array"
+    },
+    "missing_information": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Information",
+      "type": "array"
+    },
+    "project_risks": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Project Risks",
+      "type": "array"
+    },
+    "repo_paths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Repo Paths",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sections_present": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Sections Present",
+      "type": "array"
+    },
+    "task_temp_id": {
+      "title": "Task Temp Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "validation_steps": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Validation Steps",
+      "type": "array"
+    }
+  },
+  "required": [
+    "task_temp_id",
+    "title",
+    "execution_mode",
+    "eligibility_status",
+    "deliverable",
+    "done_when"
+  ],
+  "title": "IssueReviewSummaryV1",
+  "type": "object"
+}

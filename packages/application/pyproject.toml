@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "symphony-ai-application"
+version = "0.1.0"
+description = "Application services for spec2linear."
+requires-python = ">=3.12"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["symphony_ai*"]
+namespaces = true

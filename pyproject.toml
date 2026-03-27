@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "symphony-ai-workspace"
+version = "0.1.0"
+description = "Root uv workspace for the spec2linear monorepo."
+requires-python = ">=3.12"
+dependencies = [
+  "symphony-ai-shared-kernel",
+  "symphony-ai-contracts",
+  "symphony-ai-domain",
+  "symphony-ai-integrations-openai",
+  "symphony-ai-integrations-linear",
+  "symphony-ai-application",
+  "symphony-ai-linear-bootstrap",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3,<9",
+  "ruff>=0.11,<0.12",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = [
+  "apps/linear-bootstrap",
+  "packages/application",
+  "packages/contracts",
+  "packages/domain",
+  "packages/integrations-linear",
+  "packages/integrations-openai",
+  "packages/shared-kernel",
+]
+
+[tool.uv.sources]
+symphony-ai-application = { workspace = true }
+symphony-ai-contracts = { workspace = true }
+symphony-ai-domain = { workspace = true }
+symphony-ai-integrations-linear = { workspace = true }
+symphony-ai-integrations-openai = { workspace = true }
+symphony-ai-linear-bootstrap = { workspace = true }
+symphony-ai-shared-kernel = { workspace = true }

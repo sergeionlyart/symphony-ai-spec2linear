@@ -1,0 +1,440 @@
+{
+  "$defs": {
+    "CoverageSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "api": {
+          "title": "Api",
+          "type": "boolean"
+        },
+        "ci_cd": {
+          "title": "Ci Cd",
+          "type": "boolean"
+        },
+        "data_model": {
+          "title": "Data Model",
+          "type": "boolean"
+        },
+        "docs": {
+          "title": "Docs",
+          "type": "boolean"
+        },
+        "migrations": {
+          "title": "Migrations",
+          "type": "boolean"
+        },
+        "observability": {
+          "title": "Observability",
+          "type": "boolean"
+        },
+        "security": {
+          "title": "Security",
+          "type": "boolean"
+        },
+        "testing": {
+          "title": "Testing",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "api",
+        "data_model",
+        "migrations",
+        "testing",
+        "observability",
+        "security",
+        "ci_cd",
+        "docs"
+      ],
+      "title": "CoverageSummary",
+      "type": "object"
+    },
+    "Epic": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "milestone_ref": {
+          "title": "Milestone Ref",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "temp_id": {
+          "title": "Temp Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "temp_id",
+        "milestone_ref",
+        "title",
+        "summary",
+        "goal",
+        "order"
+      ],
+      "title": "Epic",
+      "type": "object"
+    },
+    "Milestone": {
+      "additionalProperties": false,
+      "properties": {
+        "description_md": {
+          "title": "Description Md",
+          "type": "string"
+        },
+        "exit_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exit Criteria",
+          "type": "array"
+        },
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "target_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Date"
+        },
+        "temp_id": {
+          "title": "Temp Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "temp_id",
+        "name",
+        "goal",
+        "description_md",
+        "order"
+      ],
+      "title": "Milestone",
+      "type": "object"
+    },
+    "PlanGraphProject": {
+      "additionalProperties": false,
+      "properties": {
+        "active_states": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Active States",
+          "type": "array"
+        },
+        "description_md": {
+          "title": "Description Md",
+          "type": "string"
+        },
+        "handoff_state": {
+          "title": "Handoff State",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "status_name": {
+          "default": "Planned",
+          "title": "Status Name",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "team_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Team Key"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "description_md",
+        "handoff_state"
+      ],
+      "title": "PlanGraphProject",
+      "type": "object"
+    },
+    "Task": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "agent_executable": {
+          "title": "Agent Executable",
+          "type": "boolean"
+        },
+        "deliverable": {
+          "title": "Deliverable",
+          "type": "string"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "done_when": {
+          "title": "Done When",
+          "type": "string"
+        },
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "human_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Reason"
+        },
+        "kind": {
+          "default": "task",
+          "enum": [
+            "task",
+            "review"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "milestone_ref": {
+          "title": "Milestone Ref",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "parent_temp_id": {
+          "title": "Parent Temp Id",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "repo_paths_hint": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Repo Paths Hint",
+          "type": "array"
+        },
+        "risk_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risk Flags",
+          "type": "array"
+        },
+        "scope_in": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scope In",
+          "type": "array"
+        },
+        "scope_out": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scope Out",
+          "type": "array"
+        },
+        "state_name": {
+          "default": "Backlog",
+          "enum": [
+            "Backlog",
+            "Todo"
+          ],
+          "title": "State Name",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "temp_id": {
+          "title": "Temp Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "validation_steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Validation Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "temp_id",
+        "parent_temp_id",
+        "milestone_ref",
+        "title",
+        "summary",
+        "goal",
+        "deliverable",
+        "done_when",
+        "agent_executable",
+        "order"
+      ],
+      "title": "Task",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "coverage_summary": {
+      "$ref": "#/$defs/CoverageSummary"
+    },
+    "epics": {
+      "items": {
+        "$ref": "#/$defs/Epic"
+      },
+      "title": "Epics",
+      "type": "array"
+    },
+    "milestones": {
+      "items": {
+        "$ref": "#/$defs/Milestone"
+      },
+      "title": "Milestones",
+      "type": "array"
+    },
+    "open_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Questions",
+      "type": "array"
+    },
+    "planning_assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Planning Assumptions",
+      "type": "array"
+    },
+    "planning_confidence": {
+      "default": "medium",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Planning Confidence",
+      "type": "string"
+    },
+    "project": {
+      "$ref": "#/$defs/PlanGraphProject"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tasks": {
+      "items": {
+        "$ref": "#/$defs/Task"
+      },
+      "title": "Tasks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project",
+    "coverage_summary"
+  ],
+  "title": "PlanGraphV1",
+  "type": "object"
+}

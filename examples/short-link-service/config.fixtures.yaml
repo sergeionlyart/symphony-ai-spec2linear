@@ -1,0 +1,23 @@
+openai:
+  model: gpt-5.4
+  reasoning_effort: high
+  timeout_seconds: 180
+  max_retries: 1
+
+linear:
+  team_key: DEMO
+  active_issue_states: [Todo, In Progress]
+  handoff_state: Human Review
+
+storage:
+  dsn: ./.spec2linear/examples/short-link-service/spec2linear.db
+  runs_root: ./.spec2linear/examples/short-link-service/runs
+
+import:
+  dry_run_default: true
+  max_milestones: 8
+  max_issues: 80
+
+pipeline:
+  backend: fixtures
+  fixtures_root: packages/application/fixtures/llm

@@ -1,0 +1,196 @@
+{
+  "$defs": {
+    "Task": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "agent_executable": {
+          "title": "Agent Executable",
+          "type": "boolean"
+        },
+        "deliverable": {
+          "title": "Deliverable",
+          "type": "string"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "done_when": {
+          "title": "Done When",
+          "type": "string"
+        },
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "human_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Reason"
+        },
+        "kind": {
+          "default": "task",
+          "enum": [
+            "task",
+            "review"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "milestone_ref": {
+          "title": "Milestone Ref",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "parent_temp_id": {
+          "title": "Parent Temp Id",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "repo_paths_hint": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Repo Paths Hint",
+          "type": "array"
+        },
+        "risk_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risk Flags",
+          "type": "array"
+        },
+        "scope_in": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scope In",
+          "type": "array"
+        },
+        "scope_out": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scope Out",
+          "type": "array"
+        },
+        "state_name": {
+          "default": "Backlog",
+          "enum": [
+            "Backlog",
+            "Todo"
+          ],
+          "title": "State Name",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "temp_id": {
+          "title": "Temp Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "validation_steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Validation Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "temp_id",
+        "parent_temp_id",
+        "milestone_ref",
+        "title",
+        "summary",
+        "goal",
+        "deliverable",
+        "done_when",
+        "agent_executable",
+        "order"
+      ],
+      "title": "Task",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "milestone_ref": {
+      "title": "Milestone Ref",
+      "type": "string"
+    },
+    "planning_notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Planning Notes",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tasks": {
+      "items": {
+        "$ref": "#/$defs/Task"
+      },
+      "title": "Tasks",
+      "type": "array"
+    },
+    "workstream_id": {
+      "title": "Workstream Id",
+      "type": "string"
+    },
+    "workstream_title": {
+      "title": "Workstream Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "workstream_id",
+    "workstream_title",
+    "milestone_ref"
+  ],
+  "title": "WorkstreamTaskBundleV1",
+  "type": "object"
+}

@@ -1,0 +1,10 @@
+run_id: replace-with-reviewed-run-id
+spec_sha256: replace-with-spec-sha256
+validated_plan_sha256: replace-with-validated-plan-sha256
+approver: human-reviewer
+approved_at: 2026-03-26T12:00:00Z
+approval_source: review-ticket-or-message
+allow_needs_review_live: false
+notes: >
+  This artifact approves promotion of exactly one reviewed dry-run into live apply.
+  Set allow_needs_review_live=true only after an explicit human decision.

@@ -1,0 +1,197 @@
+{
+  "api_contracts": [
+    {
+      "auth_requirements": ["X-API-Key on administrative endpoints"],
+      "contract_id": "API-01",
+      "direction": "inbound",
+      "error_modes": ["400 Bad Request", "401 Unauthorized", "500 Internal Server Error"],
+      "evidence": ["POST /api/v1/links creates a short link and requires X-API-Key."],
+      "kind": "http",
+      "method": "POST",
+      "name": "Create short link",
+      "notes": ["target_url is required and only http/https is allowed."],
+      "path_or_topic": "/api/v1/links",
+      "protocol": "HTTP",
+      "request_description": "target_url and optional title",
+      "response_description": "Created short link record"
+    },
+    {
+      "auth_requirements": ["X-API-Key on administrative endpoints"],
+      "contract_id": "API-02",
+      "direction": "inbound",
+      "error_modes": ["401 Unauthorized", "404 Not Found"],
+      "evidence": ["GET /api/v1/links/{id} returns stored link data."],
+      "kind": "http",
+      "method": "GET",
+      "name": "Get short link by id",
+      "notes": [],
+      "path_or_topic": "/api/v1/links/{id}",
+      "protocol": "HTTP",
+      "request_description": null,
+      "response_description": "Stored short link payload"
+    },
+    {
+      "auth_requirements": ["X-API-Key on administrative endpoints"],
+      "contract_id": "API-03",
+      "direction": "inbound",
+      "error_modes": ["401 Unauthorized", "404 Not Found"],
+      "evidence": ["GET /api/v1/links/{id}/stats returns click_count and last_accessed_at."],
+      "kind": "http",
+      "method": "GET",
+      "name": "Get link stats",
+      "notes": [],
+      "path_or_topic": "/api/v1/links/{id}/stats",
+      "protocol": "HTTP",
+      "request_description": null,
+      "response_description": "Aggregated link statistics"
+    },
+    {
+      "auth_requirements": ["X-API-Key on administrative endpoints"],
+      "contract_id": "API-04",
+      "direction": "inbound",
+      "error_modes": ["401 Unauthorized", "404 Not Found"],
+      "evidence": ["POST /api/v1/links/{id}/deactivate sets is_active=false and is idempotent."],
+      "kind": "http",
+      "method": "POST",
+      "name": "Deactivate short link",
+      "notes": ["Repeated deactivation must not fail."],
+      "path_or_topic": "/api/v1/links/{id}/deactivate",
+      "protocol": "HTTP",
+      "request_description": null,
+      "response_description": "Updated activation state"
+    },
+    {
+      "auth_requirements": [],
+      "contract_id": "API-05",
+      "direction": "inbound",
+      "error_modes": ["404 Not Found"],
+      "evidence": ["GET /s/{code} redirects with 307 and updates click_count and last_accessed_at."],
+      "kind": "http",
+      "method": "GET",
+      "name": "Redirect by short code",
+      "notes": ["Endpoint is public."],
+      "path_or_topic": "/s/{code}",
+      "protocol": "HTTP",
+      "request_description": null,
+      "response_description": "307 redirect to target_url"
+    },
+    {
+      "auth_requirements": [],
+      "contract_id": "API-06",
+      "direction": "inbound",
+      "error_modes": [],
+      "evidence": ["The spec requires GET /healthz, GET /readyz, and GET /metrics."],
+      "kind": "http",
+      "method": "GET",
+      "name": "Service health and metrics endpoints",
+      "notes": ["healthz and readyz can be public.", "metrics must expose Prometheus metrics."],
+      "path_or_topic": "/healthz,/readyz,/metrics",
+      "protocol": "HTTP",
+      "request_description": null,
+      "response_description": "Readiness, health, and metrics data"
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "ASM-01",
+      "confidence": "medium",
+      "reason": "The spec defines a short_url example but not the exact runtime config key for the base URL.",
+      "text": "The service base URL will be configured through environment variables."
+    }
+  ],
+  "data_model": {
+    "entities": [
+      {
+        "contains_sensitive_data": false,
+        "entity_id": "DATA-01",
+        "evidence": ["The spec defines one table short_links with id, code, target_url, title, is_active, click_count, last_accessed_at, created_at, updated_at."],
+        "fields": [
+          "id: UUID primary key",
+          "code: string length 7 unique not null",
+          "target_url: text not null",
+          "title: text nullable",
+          "is_active: boolean default true",
+          "click_count: bigint default 0",
+          "last_accessed_at: timestamptz nullable",
+          "created_at: timestamptz not null",
+          "updated_at: timestamptz not null"
+        ],
+        "name": "short_links",
+        "purpose": "Stores short links and aggregate usage state",
+        "retention_notes": ["No separate events table is required in the first version."],
+        "storage": "PostgreSQL"
+      }
+    ],
+    "migration_requirements": ["Use Alembic migrations to create the short_links table."],
+    "persistence_requirements": ["Persist links in PostgreSQL 15.", "Keep click_count and last_accessed_at on the short_links row."],
+    "state_transitions": ["A link starts active.", "Deactivation sets is_active=false.", "Successful redirect increments click_count and updates last_accessed_at and updated_at."]
+  },
+  "deployment_assumptions": [
+    "Local startup uses Docker Compose.",
+    "Kubernetes and Helm are out of scope for this control specification."
+  ],
+  "external_integrations": [],
+  "extraction_confidence": "high",
+  "infrastructure_requirements": {
+    "cache": [],
+    "configuration_and_secrets": ["All configuration comes from environment variables.", "One API key is loaded from an environment variable."],
+    "environments": ["Local Docker Compose environment is required."],
+    "messaging": [],
+    "networking": ["The redirect endpoint must be publicly reachable inside the intended internal environment."],
+    "platform_constraints": ["Use Python 3.12, FastAPI, SQLAlchemy 2.x, Alembic, pytest, ruff, and Docker."],
+    "runtime": ["Python 3.12", "FastAPI", "SQLAlchemy 2.x", "Alembic", "Docker"],
+    "scaling_and_resilience": ["Correctness and reproducibility are prioritized over high load."],
+    "storage": ["PostgreSQL 15"]
+  },
+  "missing_information": [],
+  "non_functional_requirements": {
+    "availability": [],
+    "consistency": ["click_count and last_accessed_at must only change on successful redirects."],
+    "cost": [],
+    "durability": ["Stored links must survive process restarts via PostgreSQL persistence."],
+    "latency": [],
+    "operational_constraints": ["The service should stay small and understandable.", "Start locally through Docker Compose."],
+    "throughput": []
+  },
+  "observability_requirements": {
+    "alerting": [],
+    "dashboards": [],
+    "logging": ["Emit structured JSON logs.", "Attach request_id from the incoming request or generate one."],
+    "metrics": ["Expose Prometheus metrics at /metrics.", "Track total HTTP requests, request duration, created links, successful redirects, and unsuccessful redirects."],
+    "operability": ["Expose /healthz.", "Expose /readyz."],
+    "tracing": []
+  },
+  "open_questions": [],
+  "responsibility_boundaries": {
+    "explicit_non_responsibilities": ["No UI or web interface.", "No user accounts, roles, or SSO.", "No custom aliases, TTL, bulk import, or advanced analytics."],
+    "in_scope": ["Create a short link from a long URL.", "Redirect by short code.", "Return link details and link statistics.", "Deactivate a link.", "Keep aggregate usage state."],
+    "out_of_scope": ["Frontend.", "Custom aliases.", "Redis, queues, or brokers.", "Extended analytics or external notification integrations."]
+  },
+  "schema_version": "1.0",
+  "security_requirements": {
+    "abuse_protection": ["Reject target URLs with non-http/https schemes."],
+    "auditability": [],
+    "authentication": ["Protect /api/v1/* with X-API-Key."],
+    "authorization": [],
+    "compliance": [],
+    "data_protection": ["Do not log API keys or secrets."],
+    "network_security": [],
+    "other": [],
+    "secret_management": ["Store the API key in an environment variable."]
+  },
+  "service": {
+    "business_goal": "Reduce manual work with long internal URLs and provide a simple HTTP API for storing and using them.",
+    "name": "short-link-service",
+    "service_type": "api",
+    "summary": "Internal microservice for creating, reading, redirecting, deactivating, and tracking short links."
+  },
+  "testing_requirements": {
+    "contract": [],
+    "end_to_end": [],
+    "integration": ["Test link creation.", "Test reading by id.", "Test redirect flow.", "Test deactivation.", "Test /healthz and /readyz endpoints."],
+    "other": [],
+    "performance": [],
+    "security": ["Test that administrative endpoints reject missing or invalid API keys."],
+    "unit": ["Test target URL validation.", "Test short code generation.", "Test deactivation business logic."]
+  }
+}

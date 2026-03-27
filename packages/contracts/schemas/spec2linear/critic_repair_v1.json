@@ -1,0 +1,715 @@
+{
+  "$defs": {
+    "Epic": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "milestone_ref": {
+          "title": "Milestone Ref",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "temp_id": {
+          "title": "Temp Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "temp_id",
+        "milestone_ref",
+        "title",
+        "summary",
+        "goal",
+        "order"
+      ],
+      "title": "Epic",
+      "type": "object"
+    },
+    "ExtendedCoverageSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "api": {
+          "title": "Api",
+          "type": "boolean"
+        },
+        "ci_cd": {
+          "title": "Ci Cd",
+          "type": "boolean"
+        },
+        "data_model": {
+          "title": "Data Model",
+          "type": "boolean"
+        },
+        "deployment": {
+          "title": "Deployment",
+          "type": "boolean"
+        },
+        "docs": {
+          "title": "Docs",
+          "type": "boolean"
+        },
+        "migrations": {
+          "title": "Migrations",
+          "type": "boolean"
+        },
+        "observability": {
+          "title": "Observability",
+          "type": "boolean"
+        },
+        "security": {
+          "title": "Security",
+          "type": "boolean"
+        },
+        "symphony_compatibility": {
+          "title": "Symphony Compatibility",
+          "type": "boolean"
+        },
+        "testing": {
+          "title": "Testing",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "api",
+        "data_model",
+        "migrations",
+        "testing",
+        "observability",
+        "security",
+        "ci_cd",
+        "docs",
+        "deployment",
+        "symphony_compatibility"
+      ],
+      "title": "ExtendedCoverageSummary",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "coverage",
+            "granularity",
+            "dependency",
+            "validation",
+            "symphony",
+            "hallucination",
+            "docs",
+            "testing",
+            "observability",
+            "security",
+            "ci_cd",
+            "migrations",
+            "consistency"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "finding_id": {
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "recommended_action": {
+          "title": "Recommended Action",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "major",
+            "minor"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "target_id": {
+          "title": "Target Id",
+          "type": "string"
+        },
+        "target_type": {
+          "enum": [
+            "project",
+            "milestone",
+            "epic",
+            "task",
+            "issue_draft"
+          ],
+          "title": "Target Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "finding_id",
+        "severity",
+        "category",
+        "target_type",
+        "target_id",
+        "message",
+        "recommended_action"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "IssueDescriptionDraftV1": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_executable": {
+          "title": "Agent Executable",
+          "type": "boolean"
+        },
+        "description_md": {
+          "title": "Description Md",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "missing_information": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Information",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "state_name": {
+          "default": "Backlog",
+          "enum": [
+            "Backlog",
+            "Todo"
+          ],
+          "title": "State Name",
+          "type": "string"
+        },
+        "symphony_ready": {
+          "title": "Symphony Ready",
+          "type": "boolean"
+        },
+        "task_temp_id": {
+          "title": "Task Temp Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_temp_id",
+        "title",
+        "agent_executable",
+        "symphony_ready",
+        "description_md"
+      ],
+      "title": "IssueDescriptionDraftV1",
+      "type": "object"
+    },
+    "IssuePatch": {
+      "additionalProperties": false,
+      "properties": {
+        "remove_task_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Remove Task Ids",
+          "type": "array"
+        },
+        "upsert": {
+          "items": {
+            "$ref": "#/$defs/IssueDescriptionDraftV1"
+          },
+          "title": "Upsert",
+          "type": "array"
+        }
+      },
+      "title": "IssuePatch",
+      "type": "object"
+    },
+    "Milestone": {
+      "additionalProperties": false,
+      "properties": {
+        "description_md": {
+          "title": "Description Md",
+          "type": "string"
+        },
+        "exit_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exit Criteria",
+          "type": "array"
+        },
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "target_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Date"
+        },
+        "temp_id": {
+          "title": "Temp Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "temp_id",
+        "name",
+        "goal",
+        "description_md",
+        "order"
+      ],
+      "title": "Milestone",
+      "type": "object"
+    },
+    "PlanPatch": {
+      "additionalProperties": false,
+      "properties": {
+        "remove_epic_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Remove Epic Ids",
+          "type": "array"
+        },
+        "remove_task_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Remove Task Ids",
+          "type": "array"
+        },
+        "update_project": {
+          "$ref": "#/$defs/ProjectPatch"
+        },
+        "upsert_epics": {
+          "items": {
+            "$ref": "#/$defs/Epic"
+          },
+          "title": "Upsert Epics",
+          "type": "array"
+        },
+        "upsert_milestones": {
+          "items": {
+            "$ref": "#/$defs/Milestone"
+          },
+          "title": "Upsert Milestones",
+          "type": "array"
+        },
+        "upsert_tasks": {
+          "items": {
+            "$ref": "#/$defs/Task"
+          },
+          "title": "Upsert Tasks",
+          "type": "array"
+        }
+      },
+      "title": "PlanPatch",
+      "type": "object"
+    },
+    "ProjectPatch": {
+      "additionalProperties": false,
+      "properties": {
+        "active_states": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Active States",
+          "type": "array"
+        },
+        "description_md": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description Md"
+        },
+        "handoff_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Handoff State"
+        },
+        "priority": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Priority"
+        },
+        "status_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status Name"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summary"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "team_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Team Key"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "title": "ProjectPatch",
+      "type": "object"
+    },
+    "Task": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "agent_executable": {
+          "title": "Agent Executable",
+          "type": "boolean"
+        },
+        "deliverable": {
+          "title": "Deliverable",
+          "type": "string"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "done_when": {
+          "title": "Done When",
+          "type": "string"
+        },
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "human_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Reason"
+        },
+        "kind": {
+          "default": "task",
+          "enum": [
+            "task",
+            "review"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "milestone_ref": {
+          "title": "Milestone Ref",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "parent_temp_id": {
+          "title": "Parent Temp Id",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "repo_paths_hint": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Repo Paths Hint",
+          "type": "array"
+        },
+        "risk_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risk Flags",
+          "type": "array"
+        },
+        "scope_in": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scope In",
+          "type": "array"
+        },
+        "scope_out": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scope Out",
+          "type": "array"
+        },
+        "state_name": {
+          "default": "Backlog",
+          "enum": [
+            "Backlog",
+            "Todo"
+          ],
+          "title": "State Name",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "temp_id": {
+          "title": "Temp Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "validation_steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Validation Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "temp_id",
+        "parent_temp_id",
+        "milestone_ref",
+        "title",
+        "summary",
+        "goal",
+        "deliverable",
+        "done_when",
+        "agent_executable",
+        "order"
+      ],
+      "title": "Task",
+      "type": "object"
+    },
+    "UnresolvedGap": {
+      "additionalProperties": false,
+      "properties": {
+        "area": {
+          "title": "Area",
+          "type": "string"
+        },
+        "blocks_apply": {
+          "title": "Blocks Apply",
+          "type": "boolean"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "gap_id": {
+          "title": "Gap Id",
+          "type": "string"
+        },
+        "impact": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Impact",
+          "type": "string"
+        }
+      },
+      "required": [
+        "gap_id",
+        "area",
+        "description",
+        "impact",
+        "blocks_apply"
+      ],
+      "title": "UnresolvedGap",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "coverage_report": {
+      "$ref": "#/$defs/ExtendedCoverageSummary"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "issue_patch": {
+      "$ref": "#/$defs/IssuePatch"
+    },
+    "plan_patch": {
+      "$ref": "#/$defs/PlanPatch"
+    },
+    "quality_score": {
+      "title": "Quality Score",
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "unresolved_gaps": {
+      "items": {
+        "$ref": "#/$defs/UnresolvedGap"
+      },
+      "title": "Unresolved Gaps",
+      "type": "array"
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "repairable",
+        "fail"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "verdict",
+    "quality_score",
+    "coverage_report"
+  ],
+  "title": "CriticRepairResultV1",
+  "type": "object"
+}

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "symphony-ai-integrations-linear"
+version = "0.1.0"
+description = "Linear GraphQL adapter for spec2linear."
+requires-python = ">=3.12"
+dependencies = ["certifi>=2024.8.30", "httpx>=0.28"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["symphony_ai*"]
+namespaces = true

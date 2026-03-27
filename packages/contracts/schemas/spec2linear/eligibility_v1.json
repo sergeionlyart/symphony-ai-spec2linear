@@ -1,0 +1,70 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "blocking_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blocking Reasons",
+      "type": "array"
+    },
+    "derived_state_name": {
+      "title": "Derived State Name",
+      "type": "string"
+    },
+    "eligibility_status": {
+      "enum": [
+        "eligible",
+        "needs_human",
+        "blocked"
+      ],
+      "title": "Eligibility Status",
+      "type": "string"
+    },
+    "execution_mode": {
+      "enum": [
+        "agent",
+        "human"
+      ],
+      "title": "Execution Mode",
+      "type": "string"
+    },
+    "missing_inputs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Inputs",
+      "type": "array"
+    },
+    "policy_notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Policy Notes",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "symphony_ready": {
+      "title": "Symphony Ready",
+      "type": "boolean"
+    },
+    "task_temp_id": {
+      "title": "Task Temp Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_temp_id",
+    "execution_mode",
+    "eligibility_status",
+    "derived_state_name",
+    "symphony_ready"
+  ],
+  "title": "EligibilityAssessmentV1",
+  "type": "object"
+}

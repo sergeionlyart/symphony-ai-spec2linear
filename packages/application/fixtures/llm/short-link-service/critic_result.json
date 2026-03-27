@@ -1,0 +1,41 @@
+{
+  "coverage_report": {
+    "api": true,
+    "ci_cd": true,
+    "data_model": true,
+    "deployment": true,
+    "docs": true,
+    "migrations": true,
+    "observability": true,
+    "security": true,
+    "symphony_compatibility": true,
+    "testing": true
+  },
+  "findings": [],
+  "issue_patch": {
+    "remove_task_ids": [],
+    "upsert": []
+  },
+  "plan_patch": {
+    "remove_epic_ids": [],
+    "remove_task_ids": [],
+    "update_project": {
+      "active_states": [],
+      "description_md": null,
+      "handoff_state": null,
+      "priority": null,
+      "status_name": null,
+      "summary": null,
+      "tags": [],
+      "team_key": null,
+      "title": null
+    },
+    "upsert_epics": [],
+    "upsert_milestones": [],
+    "upsert_tasks": []
+  },
+  "quality_score": 92,
+  "schema_version": "1.0",
+  "unresolved_gaps": [],
+  "verdict": "pass"
+}

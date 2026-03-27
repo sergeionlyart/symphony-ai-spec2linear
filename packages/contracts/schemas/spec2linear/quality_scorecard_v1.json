@@ -1,0 +1,106 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "agent_task_count": {
+      "default": 0,
+      "title": "Agent Task Count",
+      "type": "integer"
+    },
+    "autonomy_confidence": {
+      "default": "medium",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Autonomy Confidence",
+      "type": "string"
+    },
+    "blocking_gaps_count": {
+      "default": 0,
+      "title": "Blocking Gaps Count",
+      "type": "integer"
+    },
+    "complexity_basis": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Complexity Basis",
+      "type": "array"
+    },
+    "coverage_ok": {
+      "title": "Coverage Ok",
+      "type": "boolean"
+    },
+    "duplicate_task_count": {
+      "default": 0,
+      "title": "Duplicate Task Count",
+      "type": "integer"
+    },
+    "escalation_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Escalation Code"
+    },
+    "granularity_ok": {
+      "title": "Granularity Ok",
+      "type": "boolean"
+    },
+    "human_task_count": {
+      "default": 0,
+      "title": "Human Task Count",
+      "type": "integer"
+    },
+    "missing_repo_paths_count": {
+      "default": 0,
+      "title": "Missing Repo Paths Count",
+      "type": "integer"
+    },
+    "overall_score": {
+      "default": 100,
+      "title": "Overall Score",
+      "type": "integer"
+    },
+    "promotion_recommendation": {
+      "default": "needs_review",
+      "enum": [
+        "ready_for_live",
+        "needs_review",
+        "blocked"
+      ],
+      "title": "Promotion Recommendation",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "service_archetype": {
+      "default": "unknown",
+      "title": "Service Archetype",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "coverage_ok",
+    "granularity_ok"
+  ],
+  "title": "QualityScorecardV1",
+  "type": "object"
+}

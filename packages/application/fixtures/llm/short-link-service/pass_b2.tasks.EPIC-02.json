@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "workstream_id": "EPIC-02",
+  "workstream_title": "Link lifecycle workstream",
+  "milestone_ref": "MS-02",
+  "tasks": [
+    {
+      "temp_id": "TASK-03",
+      "kind": "task",
+      "parent_temp_id": "EPIC-02",
+      "milestone_ref": "MS-02",
+      "title": "Implement administrative link lifecycle endpoints and API key auth",
+      "summary": "Implement create, read, stats, and deactivate endpoints.",
+      "goal": "Implement the administrative part of the short link lifecycle.",
+      "deliverable": "Administrative HTTP API for create, read, stats, and deactivate operations with API key protection.",
+      "scope_in": [
+        "input validation",
+        "code generation retry loop",
+        "API key guard",
+        "JSON error responses"
+      ],
+      "scope_out": [
+        "redirect implementation",
+        "Prometheus metrics"
+      ],
+      "acceptance_criteria": [
+        "POST /api/v1/links validates input and creates links.",
+        "GET /api/v1/links/{id} returns stored link data.",
+        "GET /api/v1/links/{id}/stats returns aggregate statistics.",
+        "POST /api/v1/links/{id}/deactivate is idempotent and protected by X-API-Key."
+      ],
+      "validation_steps": [
+        "ruff check .",
+        "pytest"
+      ],
+      "done_when": "All administrative endpoints are implemented with validation, persistence access, and authentication checks.",
+      "dependencies": [
+        "TASK-01",
+        "TASK-02"
+      ],
+      "priority": 2,
+      "state_name": "Todo",
+      "labels": [
+        "type/task",
+        "exec/agent",
+        "area/api",
+        "area/security"
+      ],
+      "agent_executable": true,
+      "human_reason": null,
+      "repo_paths_hint": [
+        "routers/",
+        "services/",
+        "auth/"
+      ],
+      "risk_flags": [],
+      "order": 30
+    },
+    {
+      "temp_id": "TASK-04",
+      "kind": "task",
+      "parent_temp_id": "EPIC-02",
+      "milestone_ref": "MS-02",
+      "title": "Implement redirect flow and aggregate click statistics updates",
+      "summary": "Implement redirect behavior and aggregate statistic updates.",
+      "goal": "Implement public redirect behavior with aggregate usage tracking.",
+      "deliverable": "Redirect handler and persistence updates for aggregate usage counters.",
+      "scope_in": [
+        "redirect route",
+        "not-found behavior",
+        "click_count update",
+        "last_accessed_at update"
+      ],
+      "scope_out": [
+        "administrative stats endpoint",
+        "metrics"
+      ],
+      "acceptance_criteria": [
+        "GET /s/{code} returns 307 for active links.",
+        "Successful redirects increment click_count and update last_accessed_at and updated_at.",
+        "Unknown or inactive links return 404."
+      ],
+      "validation_steps": [
+        "pytest"
+      ],
+      "done_when": "Redirect behavior matches the control specification for active, inactive, and missing links.",
+      "dependencies": [
+        "TASK-02"
+      ],
+      "priority": 2,
+      "state_name": "Todo",
+      "labels": [
+        "type/task",
+        "exec/agent",
+        "area/api",
+        "area/db"
+      ],
+      "agent_executable": true,
+      "human_reason": null,
+      "repo_paths_hint": [
+        "routers/",
+        "services/"
+      ],
+      "risk_flags": [],
+      "order": 40
+    }
+  ],
+  "planning_notes": [
+    "Keep lifecycle workstream focused on HTTP behavior and persisted redirect statistics."
+  ]
+}

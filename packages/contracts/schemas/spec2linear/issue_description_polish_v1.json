@@ -1,0 +1,25 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "description_md": {
+      "title": "Description Md",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "task_temp_id": {
+      "title": "Task Temp Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_temp_id",
+    "description_md"
+  ],
+  "title": "IssueDescriptionPolishV1",
+  "type": "object"
+}

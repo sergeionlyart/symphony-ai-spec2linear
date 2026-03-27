@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "approval_source": {
+      "const": "system_autonomy_policy",
+      "default": "system_autonomy_policy",
+      "title": "Approval Source",
+      "type": "string"
+    },
+    "approved_at": {
+      "title": "Approved At",
+      "type": "string"
+    },
+    "autonomy_mode": {
+      "const": "autonomous",
+      "default": "autonomous",
+      "title": "Autonomy Mode",
+      "type": "string"
+    },
+    "checks_passed": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Checks Passed",
+      "type": "array"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    },
+    "promotion_recommendation": {
+      "const": "ready_for_live",
+      "default": "ready_for_live",
+      "title": "Promotion Recommendation",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "spec_sha256": {
+      "title": "Spec Sha256",
+      "type": "string"
+    },
+    "team_key": {
+      "title": "Team Key",
+      "type": "string"
+    },
+    "validated_plan_sha256": {
+      "title": "Validated Plan Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "spec_sha256",
+    "validated_plan_sha256",
+    "team_key",
+    "approved_at"
+  ],
+  "title": "SystemApprovalV1",
+  "type": "object"
+}

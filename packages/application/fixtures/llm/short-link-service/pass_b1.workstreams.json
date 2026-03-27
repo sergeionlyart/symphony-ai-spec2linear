@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "title": "Short Link Service",
+    "summary": "Provision the initial project plan for the short link microservice.",
+    "description_md": "## Purpose\nBuild a small internal service for storing and using short links.\n\n## Scope In\n- create short links\n- read link details and stats\n- redirect by code\n- deactivate links\n- expose health and metrics endpoints\n\n## Scope Out\n- frontend\n- SSO and user roles\n- custom aliases\n- advanced analytics\n- Redis, queues, or brokers\n\n## Key Interfaces\n- POST /api/v1/links\n- GET /api/v1/links/{id}\n- GET /api/v1/links/{id}/stats\n- POST /api/v1/links/{id}/deactivate\n- GET /s/{code}\n- GET /healthz\n- GET /readyz\n- GET /metrics\n\n## Delivery Notes\n- Use Python 3.12, FastAPI, PostgreSQL 15, SQLAlchemy 2.x, Alembic, pytest, ruff, and Docker.\n- Keep the service small and understandable.\n- Local startup must work through Docker Compose.",
+    "priority": 2,
+    "status_name": "Planned",
+    "tags": [
+      "backend",
+      "fastapi",
+      "postgresql",
+      "internal-tools"
+    ],
+    "team_key": "CORE",
+    "active_states": [
+      "Todo",
+      "In Progress"
+    ],
+    "handoff_state": "Human Review"
+  },
+  "milestones": [
+    {
+      "temp_id": "MS-01",
+      "name": "Foundation",
+      "goal": "Establish the service foundation.",
+      "description_md": "Create the runnable project shell, configuration layer, and database foundation.",
+      "target_date": null,
+      "exit_criteria": [
+        "The application starts.",
+        "The persistence model and migration baseline exist."
+      ],
+      "order": 10
+    },
+    {
+      "temp_id": "MS-02",
+      "name": "Core Link Lifecycle",
+      "goal": "Deliver core link lifecycle behavior.",
+      "description_md": "Implement the user-facing HTTP behavior for creating, reading, redirecting, and deactivating short links.",
+      "target_date": null,
+      "exit_criteria": [
+        "Administrative API endpoints are implemented.",
+        "Redirect flow updates aggregate statistics correctly."
+      ],
+      "order": 20
+    },
+    {
+      "temp_id": "MS-03",
+      "name": "Hardening and Delivery",
+      "goal": "Make the service verifiable and locally runnable.",
+      "description_md": "Complete observability, automated validation, and local delivery assets.",
+      "target_date": null,
+      "exit_criteria": [
+        "Observability endpoints exist.",
+        "Tests and delivery assets are ready.",
+        "README and quality gate are in place."
+      ],
+      "order": 30
+    }
+  ],
+  "workstreams": [
+    {
+      "temp_id": "EPIC-01",
+      "milestone_ref": "MS-01",
+      "title": "Foundation workstream",
+      "summary": "Bootstrap the service and database layer.",
+      "goal": "Establish the project skeleton and persistence foundation.",
+      "acceptance_criteria": [
+        "The service has a runnable application shell and configuration entrypoints.",
+        "Foundational code locations are ready for API, persistence, and observability work."
+      ],
+      "labels": [
+        "type/epic",
+        "area/infra",
+        "area/db"
+      ],
+      "required_concerns": [
+        "runtime bootstrap",
+        "configuration",
+        "persistence model",
+        "migrations"
+      ],
+      "repo_path_families": [
+        "app",
+        "config",
+        "models",
+        "alembic"
+      ],
+      "upstream_workstream_dependencies": [],
+      "order": 10
+    },
+    {
+      "temp_id": "EPIC-02",
+      "milestone_ref": "MS-02",
+      "title": "Link lifecycle workstream",
+      "summary": "Implement link lifecycle endpoints and redirect logic.",
+      "goal": "Deliver the core short link lifecycle and redirect behavior.",
+      "acceptance_criteria": [
+        "Administrative API endpoints exist with authentication and validation.",
+        "Redirect behavior and aggregate statistics work against persisted data."
+      ],
+      "labels": [
+        "type/epic",
+        "area/api",
+        "area/security"
+      ],
+      "required_concerns": [
+        "administrative API",
+        "redirect flow",
+        "auth guard",
+        "aggregate statistics"
+      ],
+      "repo_path_families": [
+        "routers",
+        "services",
+        "auth"
+      ],
+      "upstream_workstream_dependencies": [
+        "EPIC-01"
+      ],
+      "order": 20
+    },
+    {
+      "temp_id": "EPIC-03",
+      "milestone_ref": "MS-03",
+      "title": "Quality and delivery workstream",
+      "summary": "Add observability, validation coverage, and delivery assets.",
+      "goal": "Harden the service for repeatable local delivery.",
+      "acceptance_criteria": [
+        "Observability, tests, and local delivery assets are in place.",
+        "The service can be run and validated locally with documented steps."
+      ],
+      "labels": [
+        "type/epic",
+        "area/testing",
+        "area/docs",
+        "area/observability"
+      ],
+      "required_concerns": [
+        "observability",
+        "tests",
+        "local delivery assets",
+        "operator documentation"
+      ],
+      "repo_path_families": [
+        "observability",
+        "tests",
+        "docker",
+        "docs"
+      ],
+      "upstream_workstream_dependencies": [
+        "EPIC-01",
+        "EPIC-02"
+      ],
+      "order": 30
+    }
+  ],
+  "planning_assumptions": [
+    "The target repository will accept a conventional FastAPI + SQLAlchemy service layout.",
+    "The default Linear workflow uses Backlog and Todo states compatible with the architecture document."
+  ],
+  "open_questions": [
+    "Choose final repository subpaths for app, infra, and test modules inside the target service repository."
+  ],
+  "coverage_summary": {
+    "api": true,
+    "data_model": true,
+    "migrations": true,
+    "testing": true,
+    "observability": true,
+    "security": true,
+    "ci_cd": true,
+    "docs": true
+  },
+  "planning_confidence": "high"
+}

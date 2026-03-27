@@ -1,0 +1,4 @@
+specs:
+  - docs/plan+Linear/test_spec_internal_short_link_service.md
+  - docs/plan+Linear/test_spec_internal_short_link_service_smoke.md
+  - examples/short-link-service/spec.md

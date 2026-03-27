@@ -1,0 +1,304 @@
+{
+  "$defs": {
+    "CoverageSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "api": {
+          "title": "Api",
+          "type": "boolean"
+        },
+        "ci_cd": {
+          "title": "Ci Cd",
+          "type": "boolean"
+        },
+        "data_model": {
+          "title": "Data Model",
+          "type": "boolean"
+        },
+        "docs": {
+          "title": "Docs",
+          "type": "boolean"
+        },
+        "migrations": {
+          "title": "Migrations",
+          "type": "boolean"
+        },
+        "observability": {
+          "title": "Observability",
+          "type": "boolean"
+        },
+        "security": {
+          "title": "Security",
+          "type": "boolean"
+        },
+        "testing": {
+          "title": "Testing",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "api",
+        "data_model",
+        "migrations",
+        "testing",
+        "observability",
+        "security",
+        "ci_cd",
+        "docs"
+      ],
+      "title": "CoverageSummary",
+      "type": "object"
+    },
+    "Milestone": {
+      "additionalProperties": false,
+      "properties": {
+        "description_md": {
+          "title": "Description Md",
+          "type": "string"
+        },
+        "exit_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exit Criteria",
+          "type": "array"
+        },
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "target_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Date"
+        },
+        "temp_id": {
+          "title": "Temp Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "temp_id",
+        "name",
+        "goal",
+        "description_md",
+        "order"
+      ],
+      "title": "Milestone",
+      "type": "object"
+    },
+    "PlanGraphProject": {
+      "additionalProperties": false,
+      "properties": {
+        "active_states": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Active States",
+          "type": "array"
+        },
+        "description_md": {
+          "title": "Description Md",
+          "type": "string"
+        },
+        "handoff_state": {
+          "title": "Handoff State",
+          "type": "string"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "status_name": {
+          "default": "Planned",
+          "title": "Status Name",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "team_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Team Key"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "description_md",
+        "handoff_state"
+      ],
+      "title": "PlanGraphProject",
+      "type": "object"
+    },
+    "WorkstreamDescriptorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "milestone_ref": {
+          "title": "Milestone Ref",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "repo_path_families": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Repo Path Families",
+          "type": "array"
+        },
+        "required_concerns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Concerns",
+          "type": "array"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "temp_id": {
+          "title": "Temp Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "upstream_workstream_dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Upstream Workstream Dependencies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "temp_id",
+        "milestone_ref",
+        "title",
+        "summary",
+        "goal",
+        "order"
+      ],
+      "title": "WorkstreamDescriptorV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "coverage_summary": {
+      "$ref": "#/$defs/CoverageSummary"
+    },
+    "milestones": {
+      "items": {
+        "$ref": "#/$defs/Milestone"
+      },
+      "title": "Milestones",
+      "type": "array"
+    },
+    "open_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Questions",
+      "type": "array"
+    },
+    "planning_assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Planning Assumptions",
+      "type": "array"
+    },
+    "planning_confidence": {
+      "default": "medium",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Planning Confidence",
+      "type": "string"
+    },
+    "project": {
+      "$ref": "#/$defs/PlanGraphProject"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "workstreams": {
+      "items": {
+        "$ref": "#/$defs/WorkstreamDescriptorV1"
+      },
+      "title": "Workstreams",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project",
+    "coverage_summary"
+  ],
+  "title": "WorkstreamPlanV1",
+  "type": "object"
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "workstream_id": "EPIC-01",
+  "workstream_title": "Foundation workstream",
+  "milestone_ref": "MS-01",
+  "tasks": [
+    {
+      "temp_id": "TASK-01",
+      "kind": "task",
+      "parent_temp_id": "EPIC-01",
+      "milestone_ref": "MS-01",
+      "title": "Bootstrap FastAPI service skeleton and settings",
+      "summary": "Bootstrap the application structure and settings layer.",
+      "goal": "Create the project shell needed for all later implementation work.",
+      "deliverable": "Runnable FastAPI service skeleton with configuration bootstrap.",
+      "scope_in": [
+        "FastAPI app factory or equivalent entrypoint",
+        "settings sourced from environment variables",
+        "administrative authentication dependency shell"
+      ],
+      "scope_out": [
+        "database schema",
+        "business endpoints",
+        "metrics and logging"
+      ],
+      "acceptance_criteria": [
+        "A FastAPI application entrypoint exists.",
+        "Environment-backed settings and API key access are wired into the service shell.",
+        "Basic router registration is in place for later endpoint work."
+      ],
+      "validation_steps": [
+        "ruff check .",
+        "pytest"
+      ],
+      "done_when": "The repository contains a runnable application shell and settings wiring for future API, DB, and observability work.",
+      "dependencies": [],
+      "priority": 2,
+      "state_name": "Todo",
+      "labels": [
+        "type/task",
+        "exec/agent",
+        "area/infra"
+      ],
+      "agent_executable": true,
+      "human_reason": null,
+      "repo_paths_hint": [
+        "app/",
+        "config/",
+        "main.py"
+      ],
+      "risk_flags": [
+        "repository-layout-open"
+      ],
+      "order": 10
+    },
+    {
+      "temp_id": "TASK-02",
+      "kind": "task",
+      "parent_temp_id": "EPIC-01",
+      "milestone_ref": "MS-01",
+      "title": "Add short_links model and Alembic migration",
+      "summary": "Create the persistence model and migration baseline.",
+      "goal": "Establish the database representation for short links and aggregate usage state.",
+      "deliverable": "SQLAlchemy model and Alembic migration for short_links.",
+      "scope_in": [
+        "SQLAlchemy model",
+        "Alembic migration",
+        "unique short code constraint",
+        "aggregate usage columns"
+      ],
+      "scope_out": [
+        "API endpoint logic",
+        "metrics"
+      ],
+      "acceptance_criteria": [
+        "The short_links model matches the control specification fields.",
+        "An Alembic migration creates the short_links table.",
+        "Persistence constraints for code uniqueness and timestamps are represented."
+      ],
+      "validation_steps": [
+        "alembic upgrade head",
+        "pytest"
+      ],
+      "done_when": "The persistence layer can create the short_links table with the required columns and constraints.",
+      "dependencies": [
+        "TASK-01"
+      ],
+      "priority": 2,
+      "state_name": "Todo",
+      "labels": [
+        "type/task",
+        "exec/agent",
+        "area/db"
+      ],
+      "agent_executable": true,
+      "human_reason": null,
+      "repo_paths_hint": [
+        "models/",
+        "alembic/"
+      ],
+      "risk_flags": [],
+      "order": 20
+    }
+  ],
+  "planning_notes": [
+    "Keep foundation work bounded to bootstrap and persistence prerequisites."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "agent_executable": {
+      "title": "Agent Executable",
+      "type": "boolean"
+    },
+    "description_md": {
+      "title": "Description Md",
+      "type": "string"
+    },
+    "labels": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Labels",
+      "type": "array"
+    },
+    "missing_information": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Information",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "state_name": {
+      "default": "Backlog",
+      "enum": [
+        "Backlog",
+        "Todo"
+      ],
+      "title": "State Name",
+      "type": "string"
+    },
+    "symphony_ready": {
+      "title": "Symphony Ready",
+      "type": "boolean"
+    },
+    "task_temp_id": {
+      "title": "Task Temp Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_temp_id",
+    "title",
+    "agent_executable",
+    "symphony_ready",
+    "description_md"
+  ],
+  "title": "IssueDescriptionDraftV1",
+  "type": "object"
+}

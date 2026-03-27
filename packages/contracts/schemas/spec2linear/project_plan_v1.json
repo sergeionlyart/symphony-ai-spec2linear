@@ -1,0 +1,1411 @@
+{
+  "$defs": {
+    "ApiContract": {
+      "additionalProperties": false,
+      "properties": {
+        "auth_requirements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Auth Requirements",
+          "type": "array"
+        },
+        "contract_id": {
+          "title": "Contract Id",
+          "type": "string"
+        },
+        "direction": {
+          "default": "inbound",
+          "enum": [
+            "inbound",
+            "outbound"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "error_modes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Error Modes",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "http",
+            "grpc",
+            "event-consume",
+            "event-produce",
+            "queue",
+            "cron",
+            "internal-call",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "enum": [
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "path_or_topic": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path Or Topic"
+        },
+        "protocol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Protocol"
+        },
+        "request_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request Description"
+        },
+        "response_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Description"
+        }
+      },
+      "required": [
+        "contract_id",
+        "name"
+      ],
+      "title": "ApiContract",
+      "type": "object"
+    },
+    "Assumption": {
+      "additionalProperties": false,
+      "properties": {
+        "assumption_id": {
+          "title": "Assumption Id",
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "assumption_id",
+        "text",
+        "reason",
+        "confidence"
+      ],
+      "title": "Assumption",
+      "type": "object"
+    },
+    "CoverageSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "api": {
+          "title": "Api",
+          "type": "boolean"
+        },
+        "ci_cd": {
+          "title": "Ci Cd",
+          "type": "boolean"
+        },
+        "data_model": {
+          "title": "Data Model",
+          "type": "boolean"
+        },
+        "docs": {
+          "title": "Docs",
+          "type": "boolean"
+        },
+        "migrations": {
+          "title": "Migrations",
+          "type": "boolean"
+        },
+        "observability": {
+          "title": "Observability",
+          "type": "boolean"
+        },
+        "security": {
+          "title": "Security",
+          "type": "boolean"
+        },
+        "testing": {
+          "title": "Testing",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "api",
+        "data_model",
+        "migrations",
+        "testing",
+        "observability",
+        "security",
+        "ci_cd",
+        "docs"
+      ],
+      "title": "CoverageSummary",
+      "type": "object"
+    },
+    "DataEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "contains_sensitive_data": {
+          "title": "Contains Sensitive Data",
+          "type": "boolean"
+        },
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "purpose": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purpose"
+        },
+        "retention_notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Retention Notes",
+          "type": "array"
+        },
+        "storage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Storage"
+        }
+      },
+      "required": [
+        "entity_id",
+        "name",
+        "contains_sensitive_data"
+      ],
+      "title": "DataEntity",
+      "type": "object"
+    },
+    "DataModel": {
+      "additionalProperties": false,
+      "properties": {
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/DataEntity"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "migration_requirements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Migration Requirements",
+          "type": "array"
+        },
+        "persistence_requirements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Persistence Requirements",
+          "type": "array"
+        },
+        "state_transitions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "State Transitions",
+          "type": "array"
+        }
+      },
+      "title": "DataModel",
+      "type": "object"
+    },
+    "ExternalIntegration": {
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "default": "unknown",
+          "enum": [
+            "inbound",
+            "outbound",
+            "bidirectional",
+            "unknown"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "integration_id": {
+          "title": "Integration Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "purpose": {
+          "title": "Purpose",
+          "type": "string"
+        },
+        "reliability_notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reliability Notes",
+          "type": "array"
+        },
+        "security_notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Security Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "integration_id",
+        "name",
+        "purpose"
+      ],
+      "title": "ExternalIntegration",
+      "type": "object"
+    },
+    "InfrastructureRequirements": {
+      "additionalProperties": false,
+      "properties": {
+        "cache": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cache",
+          "type": "array"
+        },
+        "configuration_and_secrets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Configuration And Secrets",
+          "type": "array"
+        },
+        "environments": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Environments",
+          "type": "array"
+        },
+        "messaging": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Messaging",
+          "type": "array"
+        },
+        "networking": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Networking",
+          "type": "array"
+        },
+        "platform_constraints": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Platform Constraints",
+          "type": "array"
+        },
+        "runtime": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Runtime",
+          "type": "array"
+        },
+        "scaling_and_resilience": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scaling And Resilience",
+          "type": "array"
+        },
+        "storage": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Storage",
+          "type": "array"
+        }
+      },
+      "title": "InfrastructureRequirements",
+      "type": "object"
+    },
+    "MissingInformation": {
+      "additionalProperties": false,
+      "properties": {
+        "area": {
+          "title": "Area",
+          "type": "string"
+        },
+        "blocks_agent_execution": {
+          "title": "Blocks Agent Execution",
+          "type": "boolean"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "impact": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Impact",
+          "type": "string"
+        }
+      },
+      "required": [
+        "area",
+        "description",
+        "impact",
+        "blocks_agent_execution"
+      ],
+      "title": "MissingInformation",
+      "type": "object"
+    },
+    "NonFunctionalRequirements": {
+      "additionalProperties": false,
+      "properties": {
+        "availability": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Availability",
+          "type": "array"
+        },
+        "consistency": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Consistency",
+          "type": "array"
+        },
+        "cost": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cost",
+          "type": "array"
+        },
+        "durability": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Durability",
+          "type": "array"
+        },
+        "latency": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Latency",
+          "type": "array"
+        },
+        "operational_constraints": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Operational Constraints",
+          "type": "array"
+        },
+        "throughput": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Throughput",
+          "type": "array"
+        }
+      },
+      "title": "NonFunctionalRequirements",
+      "type": "object"
+    },
+    "ObservabilityRequirements": {
+      "additionalProperties": false,
+      "properties": {
+        "alerting": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Alerting",
+          "type": "array"
+        },
+        "dashboards": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dashboards",
+          "type": "array"
+        },
+        "logging": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Logging",
+          "type": "array"
+        },
+        "metrics": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Metrics",
+          "type": "array"
+        },
+        "operability": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Operability",
+          "type": "array"
+        },
+        "tracing": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tracing",
+          "type": "array"
+        }
+      },
+      "title": "ObservabilityRequirements",
+      "type": "object"
+    },
+    "OpenQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "area": {
+          "title": "Area",
+          "type": "string"
+        },
+        "impact": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Impact",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "question_id": {
+          "title": "Question Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question_id",
+        "area",
+        "question",
+        "impact"
+      ],
+      "title": "OpenQuestion",
+      "type": "object"
+    },
+    "ProjectPlanIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "agent_executable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Executable"
+        },
+        "deliverable": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deliverable"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "description_md": {
+          "title": "Description Md",
+          "type": "string"
+        },
+        "done_when": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Done When"
+        },
+        "goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Goal"
+        },
+        "human_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Reason"
+        },
+        "kind": {
+          "enum": [
+            "epic",
+            "task",
+            "review"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "milestone_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Milestone Ref"
+        },
+        "missing_information": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Information",
+          "type": "array"
+        },
+        "order": {
+          "default": 0,
+          "title": "Order",
+          "type": "integer"
+        },
+        "parent_temp_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Temp Id"
+        },
+        "priority": {
+          "title": "Priority",
+          "type": "integer"
+        },
+        "repo_paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Repo Paths",
+          "type": "array"
+        },
+        "risk_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risk Flags",
+          "type": "array"
+        },
+        "state_name": {
+          "title": "State Name",
+          "type": "string"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summary"
+        },
+        "symphony_ready": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symphony Ready"
+        },
+        "temp_id": {
+          "title": "Temp Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "validation_steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Validation Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "temp_id",
+        "kind",
+        "title",
+        "description_md",
+        "state_name",
+        "priority"
+      ],
+      "title": "ProjectPlanIssue",
+      "type": "object"
+    },
+    "ProjectPlanMilestone": {
+      "additionalProperties": false,
+      "properties": {
+        "description_md": {
+          "title": "Description Md",
+          "type": "string"
+        },
+        "exit_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exit Criteria",
+          "type": "array"
+        },
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "target_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Date"
+        },
+        "temp_id": {
+          "title": "Temp Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "temp_id",
+        "name",
+        "goal",
+        "description_md",
+        "order"
+      ],
+      "title": "ProjectPlanMilestone",
+      "type": "object"
+    },
+    "ProjectPlanPlanningSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "coverage_summary": {
+          "$ref": "#/$defs/CoverageSummary"
+        },
+        "critic_summary": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Critic Summary",
+          "type": "array"
+        },
+        "critic_verdict": {
+          "default": "pass",
+          "enum": [
+            "pass",
+            "repairable",
+            "fail"
+          ],
+          "title": "Critic Verdict",
+          "type": "string"
+        },
+        "non_blocking_gaps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Non Blocking Gaps",
+          "type": "array"
+        },
+        "open_questions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Open Questions",
+          "type": "array"
+        },
+        "planning_assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Planning Assumptions",
+          "type": "array"
+        },
+        "quality_score": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quality Score"
+        },
+        "unresolved_gaps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unresolved Gaps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "coverage_summary"
+      ],
+      "title": "ProjectPlanPlanningSummary",
+      "type": "object"
+    },
+    "ProjectPlanProject": {
+      "additionalProperties": false,
+      "properties": {
+        "description_md": {
+          "title": "Description Md",
+          "type": "string"
+        },
+        "priority": {
+          "title": "Priority",
+          "type": "integer"
+        },
+        "status_name": {
+          "title": "Status Name",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "team_key": {
+          "title": "Team Key",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "description_md",
+        "team_key",
+        "priority",
+        "status_name"
+      ],
+      "title": "ProjectPlanProject",
+      "type": "object"
+    },
+    "ProjectPlanSymphony": {
+      "additionalProperties": false,
+      "properties": {
+        "active_states": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Active States",
+          "type": "array"
+        },
+        "eligible_leaf_issue_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Eligible Leaf Issue Ids",
+          "type": "array"
+        },
+        "handoff_state": {
+          "title": "Handoff State",
+          "type": "string"
+        },
+        "project_slug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Slug"
+        }
+      },
+      "required": [
+        "handoff_state"
+      ],
+      "title": "ProjectPlanSymphony",
+      "type": "object"
+    },
+    "ResponsibilityBoundaries": {
+      "additionalProperties": false,
+      "properties": {
+        "explicit_non_responsibilities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Explicit Non Responsibilities",
+          "type": "array"
+        },
+        "in_scope": {
+          "items": {
+            "type": "string"
+          },
+          "title": "In Scope",
+          "type": "array"
+        },
+        "out_of_scope": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Out Of Scope",
+          "type": "array"
+        }
+      },
+      "title": "ResponsibilityBoundaries",
+      "type": "object"
+    },
+    "SecurityRequirements": {
+      "additionalProperties": false,
+      "properties": {
+        "abuse_protection": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Abuse Protection",
+          "type": "array"
+        },
+        "auditability": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Auditability",
+          "type": "array"
+        },
+        "authentication": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Authentication",
+          "type": "array"
+        },
+        "authorization": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Authorization",
+          "type": "array"
+        },
+        "compliance": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Compliance",
+          "type": "array"
+        },
+        "data_protection": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Data Protection",
+          "type": "array"
+        },
+        "network_security": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Network Security",
+          "type": "array"
+        },
+        "other": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Other",
+          "type": "array"
+        },
+        "secret_management": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Secret Management",
+          "type": "array"
+        }
+      },
+      "title": "SecurityRequirements",
+      "type": "object"
+    },
+    "ServiceFacts": {
+      "additionalProperties": false,
+      "properties": {
+        "business_goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Business Goal"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "service_type": {
+          "default": "unknown",
+          "enum": [
+            "api",
+            "worker",
+            "consumer",
+            "producer",
+            "scheduler",
+            "hybrid",
+            "unknown"
+          ],
+          "title": "Service Type",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "title": "ServiceFacts",
+      "type": "object"
+    },
+    "SpecFactsV1": {
+      "additionalProperties": false,
+      "properties": {
+        "api_contracts": {
+          "items": {
+            "$ref": "#/$defs/ApiContract"
+          },
+          "title": "Api Contracts",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "$ref": "#/$defs/Assumption"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "data_model": {
+          "$ref": "#/$defs/DataModel"
+        },
+        "deployment_assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Deployment Assumptions",
+          "type": "array"
+        },
+        "external_integrations": {
+          "items": {
+            "$ref": "#/$defs/ExternalIntegration"
+          },
+          "title": "External Integrations",
+          "type": "array"
+        },
+        "extraction_confidence": {
+          "default": "medium",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Extraction Confidence",
+          "type": "string"
+        },
+        "infrastructure_requirements": {
+          "$ref": "#/$defs/InfrastructureRequirements"
+        },
+        "missing_information": {
+          "items": {
+            "$ref": "#/$defs/MissingInformation"
+          },
+          "title": "Missing Information",
+          "type": "array"
+        },
+        "non_functional_requirements": {
+          "$ref": "#/$defs/NonFunctionalRequirements"
+        },
+        "observability_requirements": {
+          "$ref": "#/$defs/ObservabilityRequirements"
+        },
+        "open_questions": {
+          "items": {
+            "$ref": "#/$defs/OpenQuestion"
+          },
+          "title": "Open Questions",
+          "type": "array"
+        },
+        "responsibility_boundaries": {
+          "$ref": "#/$defs/ResponsibilityBoundaries"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "security_requirements": {
+          "$ref": "#/$defs/SecurityRequirements"
+        },
+        "service": {
+          "$ref": "#/$defs/ServiceFacts"
+        },
+        "testing_requirements": {
+          "$ref": "#/$defs/TestingRequirements"
+        }
+      },
+      "required": [
+        "service",
+        "responsibility_boundaries",
+        "data_model",
+        "infrastructure_requirements",
+        "testing_requirements",
+        "observability_requirements",
+        "security_requirements",
+        "non_functional_requirements"
+      ],
+      "title": "SpecFactsV1",
+      "type": "object"
+    },
+    "TestingRequirements": {
+      "additionalProperties": false,
+      "properties": {
+        "contract": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contract",
+          "type": "array"
+        },
+        "end_to_end": {
+          "items": {
+            "type": "string"
+          },
+          "title": "End To End",
+          "type": "array"
+        },
+        "integration": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Integration",
+          "type": "array"
+        },
+        "other": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Other",
+          "type": "array"
+        },
+        "performance": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Performance",
+          "type": "array"
+        },
+        "security": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Security",
+          "type": "array"
+        },
+        "unit": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unit",
+          "type": "array"
+        }
+      },
+      "title": "TestingRequirements",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "import_key": {
+      "title": "Import Key",
+      "type": "string"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/ProjectPlanIssue"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "milestones": {
+      "items": {
+        "$ref": "#/$defs/ProjectPlanMilestone"
+      },
+      "title": "Milestones",
+      "type": "array"
+    },
+    "planning_summary": {
+      "$ref": "#/$defs/ProjectPlanPlanningSummary"
+    },
+    "project": {
+      "$ref": "#/$defs/ProjectPlanProject"
+    },
+    "requirements": {
+      "$ref": "#/$defs/SpecFactsV1"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_spec_path": {
+      "title": "Source Spec Path",
+      "type": "string"
+    },
+    "spec_sha256": {
+      "title": "Spec Sha256",
+      "type": "string"
+    },
+    "symphony": {
+      "$ref": "#/$defs/ProjectPlanSymphony"
+    }
+  },
+  "required": [
+    "run_id",
+    "import_key",
+    "spec_sha256",
+    "source_spec_path",
+    "requirements",
+    "project",
+    "planning_summary",
+    "symphony"
+  ],
+  "title": "ProjectPlanV1",
+  "type": "object"
+}

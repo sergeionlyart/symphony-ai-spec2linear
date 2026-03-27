@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "workstream_id": "EPIC-03",
+  "workstream_title": "Quality and delivery workstream",
+  "milestone_ref": "MS-03",
+  "tasks": [
+    {
+      "temp_id": "TASK-05",
+      "kind": "task",
+      "parent_temp_id": "EPIC-03",
+      "milestone_ref": "MS-03",
+      "title": "Add health, readiness, metrics, and structured request logging",
+      "summary": "Expose health, readiness, metrics, and structured logs.",
+      "goal": "Add operational visibility and readiness endpoints.",
+      "deliverable": "Observability endpoints and structured request logging.",
+      "scope_in": [
+        "healthz",
+        "readyz",
+        "Prometheus metrics",
+        "request_id logging"
+      ],
+      "scope_out": [
+        "dashboards",
+        "alerting"
+      ],
+      "acceptance_criteria": [
+        "GET /healthz exists.",
+        "GET /readyz exists.",
+        "GET /metrics exposes the required counters and duration metric.",
+        "Structured JSON logs include request_id."
+      ],
+      "validation_steps": [
+        "pytest"
+      ],
+      "done_when": "The service exposes health, readiness, metrics, and structured logs required by the specification.",
+      "dependencies": [
+        "TASK-01"
+      ],
+      "priority": 3,
+      "state_name": "Todo",
+      "labels": [
+        "type/task",
+        "exec/agent",
+        "area/observability"
+      ],
+      "agent_executable": true,
+      "human_reason": null,
+      "repo_paths_hint": [
+        "observability/",
+        "routers/"
+      ],
+      "risk_flags": [],
+      "order": 50
+    },
+    {
+      "temp_id": "TASK-06",
+      "kind": "task",
+      "parent_temp_id": "EPIC-03",
+      "milestone_ref": "MS-03",
+      "title": "Add unit and integration tests for link lifecycle and health endpoints",
+      "summary": "Add automated validation coverage for the control specification.",
+      "goal": "Add deterministic validation coverage for core service behavior.",
+      "deliverable": "Automated unit and integration tests covering the short link lifecycle.",
+      "scope_in": [
+        "unit tests",
+        "integration tests",
+        "authentication checks"
+      ],
+      "scope_out": [
+        "performance tests"
+      ],
+      "acceptance_criteria": [
+        "Unit tests cover URL validation, code generation, and deactivation logic.",
+        "Integration tests cover create, read, redirect, deactivate, and health endpoints.",
+        "The suite runs through pytest."
+      ],
+      "validation_steps": [
+        "pytest"
+      ],
+      "done_when": "The automated test suite covers the behaviors named in the control specification.",
+      "dependencies": [
+        "TASK-03",
+        "TASK-04",
+        "TASK-05"
+      ],
+      "priority": 2,
+      "state_name": "Todo",
+      "labels": [
+        "type/task",
+        "exec/agent",
+        "area/testing"
+      ],
+      "agent_executable": true,
+      "human_reason": null,
+      "repo_paths_hint": [
+        "tests/"
+      ],
+      "risk_flags": [],
+      "order": 60
+    },
+    {
+      "temp_id": "TASK-07",
+      "kind": "task",
+      "parent_temp_id": "EPIC-03",
+      "milestone_ref": "MS-03",
+      "title": "Add Dockerfile, docker-compose, and .env.example",
+      "summary": "Add local delivery assets for running the service.",
+      "goal": "Prepare repeatable local startup assets.",
+      "deliverable": "Local delivery assets for containerized service startup.",
+      "scope_in": [
+        "Dockerfile",
+        "docker-compose.yml",
+        ".env.example"
+      ],
+      "scope_out": [
+        "Kubernetes manifests",
+        "Helm charts"
+      ],
+      "acceptance_criteria": [
+        "A Dockerfile exists for the service.",
+        "docker-compose.yml starts the service with PostgreSQL.",
+        ".env.example documents required environment variables."
+      ],
+      "validation_steps": [
+        "docker compose up --build",
+        "pytest"
+      ],
+      "done_when": "A developer can start the service and database locally through Docker Compose with documented environment variables.",
+      "dependencies": [
+        "TASK-01",
+        "TASK-02",
+        "TASK-03",
+        "TASK-04",
+        "TASK-05"
+      ],
+      "priority": 3,
+      "state_name": "Todo",
+      "labels": [
+        "type/task",
+        "exec/agent",
+        "area/infra",
+        "area/docs"
+      ],
+      "agent_executable": true,
+      "human_reason": null,
+      "repo_paths_hint": [
+        "Dockerfile",
+        "docker-compose.yml",
+        ".env.example"
+      ],
+      "risk_flags": [],
+      "order": 70
+    },
+    {
+      "temp_id": "TASK-08",
+      "kind": "task",
+      "parent_temp_id": "EPIC-03",
+      "milestone_ref": "MS-03",
+      "title": "Add README and CI quality gate for ruff and pytest",
+      "summary": "Document the service and enforce the baseline quality gate.",
+      "goal": "Complete the documentation and quality gate expected for delivery.",
+      "deliverable": "README and CI quality gate for the service repository.",
+      "scope_in": [
+        "README content",
+        "environment variable documentation",
+        "CI command wiring"
+      ],
+      "scope_out": [
+        "deployment automation beyond CI"
+      ],
+      "acceptance_criteria": [
+        "README explains purpose, endpoints, environment variables, and local startup.",
+        "CI quality gate runs ruff check . and pytest.",
+        "Validation steps are documented for future execution."
+      ],
+      "validation_steps": [
+        "ruff check .",
+        "pytest"
+      ],
+      "done_when": "The service has operator-facing documentation and an automated quality gate aligned with the specification.",
+      "dependencies": [
+        "TASK-06",
+        "TASK-07"
+      ],
+      "priority": 3,
+      "state_name": "Todo",
+      "labels": [
+        "type/task",
+        "exec/agent",
+        "area/docs",
+        "area/testing",
+        "area/infra"
+      ],
+      "agent_executable": true,
+      "human_reason": null,
+      "repo_paths_hint": [
+        "README.md",
+        ".github/",
+        "ci/"
+      ],
+      "risk_flags": [],
+      "order": 80
+    }
+  ],
+  "planning_notes": [
+    "Keep hardening work grouped around observability, tests, and local delivery assets."
+  ]
+}

@@ -1,0 +1,575 @@
+{
+  "$defs": {
+    "AutonomySettings": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_safe_preflight_remediation": {
+          "default": false,
+          "title": "Allow Safe Preflight Remediation",
+          "type": "boolean"
+        },
+        "autonomous_team_keys": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Autonomous Team Keys",
+          "type": "array"
+        },
+        "mode": {
+          "default": "manual",
+          "enum": [
+            "manual",
+            "assisted",
+            "autonomous"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "quality_repair_max_attempts": {
+          "default": 2,
+          "title": "Quality Repair Max Attempts",
+          "type": "integer"
+        },
+        "verify_reapply_max_cycles": {
+          "default": 2,
+          "title": "Verify Reapply Max Cycles",
+          "type": "integer"
+        }
+      },
+      "title": "AutonomySettings",
+      "type": "object"
+    },
+    "ImportSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "dry_run_default": {
+          "default": true,
+          "title": "Dry Run Default",
+          "type": "boolean"
+        },
+        "max_issues": {
+          "default": 80,
+          "title": "Max Issues",
+          "type": "integer"
+        },
+        "max_milestones": {
+          "default": 8,
+          "title": "Max Milestones",
+          "type": "integer"
+        },
+        "verify_after_apply": {
+          "default": true,
+          "title": "Verify After Apply",
+          "type": "boolean"
+        }
+      },
+      "title": "ImportSettings",
+      "type": "object"
+    },
+    "LinearSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "active_issue_states": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Active Issue States",
+          "type": "array"
+        },
+        "create_missing_labels": {
+          "default": true,
+          "title": "Create Missing Labels",
+          "type": "boolean"
+        },
+        "disposable_team_approval_path": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disposable Team Approval Path"
+        },
+        "disposable_team_keys": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Disposable Team Keys",
+          "type": "array"
+        },
+        "endpoint": {
+          "default": "https://api.linear.app/graphql",
+          "format": "uri",
+          "minLength": 1,
+          "title": "Endpoint",
+          "type": "string"
+        },
+        "handoff_state": {
+          "title": "Handoff State",
+          "type": "string"
+        },
+        "max_retries": {
+          "default": 5,
+          "title": "Max Retries",
+          "type": "integer"
+        },
+        "min_request_interval_seconds": {
+          "default": 1.0,
+          "title": "Min Request Interval Seconds",
+          "type": "number"
+        },
+        "project_status_name": {
+          "default": "Planned",
+          "title": "Project Status Name",
+          "type": "string"
+        },
+        "request_timeout_seconds": {
+          "default": 60,
+          "title": "Request Timeout Seconds",
+          "type": "integer"
+        },
+        "team_key": {
+          "title": "Team Key",
+          "type": "string"
+        },
+        "usage_limit_cooldown_seconds": {
+          "default": 60,
+          "title": "Usage Limit Cooldown Seconds",
+          "type": "integer"
+        },
+        "usage_limit_retries": {
+          "default": 2,
+          "title": "Usage Limit Retries",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "team_key",
+        "handoff_state"
+      ],
+      "title": "LinearSettings",
+      "type": "object"
+    },
+    "OpenAIBudgetGuardrails": {
+      "additionalProperties": false,
+      "properties": {
+        "fail_estimated_input_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fail Estimated Input Tokens"
+        },
+        "fail_payload_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fail Payload Bytes"
+        },
+        "fail_schema_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fail Schema Bytes"
+        },
+        "warn_estimated_input_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warn Estimated Input Tokens"
+        },
+        "warn_payload_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warn Payload Bytes"
+        },
+        "warn_schema_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warn Schema Bytes"
+        }
+      },
+      "title": "OpenAIBudgetGuardrails",
+      "type": "object"
+    },
+    "OpenAIPassProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "budget": {
+          "$ref": "#/$defs/OpenAIBudgetGuardrails"
+        },
+        "max_output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Output Tokens"
+        },
+        "max_retries": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Retries"
+        },
+        "reasoning_effort": {
+          "anyOf": [
+            {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoning Effort"
+        },
+        "timeout_fallback": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OpenAITimeoutFallbackProfile"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "timeout_seconds": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeout Seconds"
+        }
+      },
+      "title": "OpenAIPassProfile",
+      "type": "object"
+    },
+    "OpenAIPassProfiles": {
+      "additionalProperties": false,
+      "properties": {
+        "pass_a": {
+          "$ref": "#/$defs/OpenAIPassProfile"
+        },
+        "pass_b": {
+          "$ref": "#/$defs/OpenAIPassProfile"
+        },
+        "pass_c": {
+          "$ref": "#/$defs/OpenAIPassProfile"
+        },
+        "pass_d": {
+          "$ref": "#/$defs/OpenAIPassProfile"
+        }
+      },
+      "title": "OpenAIPassProfiles",
+      "type": "object"
+    },
+    "OpenAISettings": {
+      "additionalProperties": false,
+      "properties": {
+        "enable_issue_polish": {
+          "default": false,
+          "title": "Enable Issue Polish",
+          "type": "boolean"
+        },
+        "max_output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Output Tokens"
+        },
+        "max_pass_c_workers": {
+          "default": 4,
+          "title": "Max Pass C Workers",
+          "type": "integer"
+        },
+        "max_retries": {
+          "default": 3,
+          "title": "Max Retries",
+          "type": "integer"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "pass_profiles": {
+          "$ref": "#/$defs/OpenAIPassProfiles"
+        },
+        "prompt_dir": {
+          "default": "docs/plan+Linear",
+          "format": "path",
+          "title": "Prompt Dir",
+          "type": "string"
+        },
+        "reasoning_effort": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Reasoning Effort",
+          "type": "string"
+        },
+        "store": {
+          "default": false,
+          "title": "Store",
+          "type": "boolean"
+        },
+        "timeout_seconds": {
+          "default": 180,
+          "title": "Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "model",
+        "reasoning_effort"
+      ],
+      "title": "OpenAISettings",
+      "type": "object"
+    },
+    "OpenAITimeoutFallbackProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "budget": {
+          "$ref": "#/$defs/OpenAIBudgetGuardrails"
+        },
+        "max_output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Output Tokens"
+        },
+        "max_retries": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Retries"
+        },
+        "reasoning_effort": {
+          "anyOf": [
+            {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoning Effort"
+        },
+        "timeout_seconds": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeout Seconds"
+        }
+      },
+      "title": "OpenAITimeoutFallbackProfile",
+      "type": "object"
+    },
+    "PipelineSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "default": "fixtures",
+          "enum": [
+            "fixtures",
+            "openai"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "fixtures_root": {
+          "default": "packages/application/fixtures/llm",
+          "format": "path",
+          "title": "Fixtures Root",
+          "type": "string"
+        }
+      },
+      "title": "PipelineSettings",
+      "type": "object"
+    },
+    "RuntimeSecrets": {
+      "additionalProperties": false,
+      "properties": {
+        "linear_api_key": {
+          "format": "password",
+          "title": "Linear Api Key",
+          "type": "string",
+          "writeOnly": true
+        },
+        "openai_api_key": {
+          "format": "password",
+          "title": "Openai Api Key",
+          "type": "string",
+          "writeOnly": true
+        },
+        "source_repo_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Repo Url"
+        }
+      },
+      "required": [
+        "openai_api_key",
+        "linear_api_key"
+      ],
+      "title": "RuntimeSecrets",
+      "type": "object"
+    },
+    "StorageSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "const": "sqlite",
+          "default": "sqlite",
+          "title": "Backend",
+          "type": "string"
+        },
+        "dsn": {
+          "default": "./.spec2linear/spec2linear.db",
+          "title": "Dsn",
+          "type": "string"
+        },
+        "runs_root": {
+          "default": "runs",
+          "format": "path",
+          "title": "Runs Root",
+          "type": "string"
+        }
+      },
+      "title": "StorageSettings",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "autonomy": {
+      "$ref": "#/$defs/AutonomySettings"
+    },
+    "import": {
+      "$ref": "#/$defs/ImportSettings"
+    },
+    "linear": {
+      "$ref": "#/$defs/LinearSettings"
+    },
+    "openai": {
+      "$ref": "#/$defs/OpenAISettings"
+    },
+    "pipeline": {
+      "$ref": "#/$defs/PipelineSettings"
+    },
+    "secrets": {
+      "$ref": "#/$defs/RuntimeSecrets"
+    },
+    "storage": {
+      "$ref": "#/$defs/StorageSettings"
+    }
+  },
+  "required": [
+    "openai",
+    "linear",
+    "secrets"
+  ],
+  "title": "Spec2LinearConfig",
+  "type": "object"
+}

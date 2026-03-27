@@ -1,0 +1,7 @@
+team_key: DEMO
+workspace_name: Example Disposable Workspace
+approved_at: 2026-03-26T12:00:00Z
+approval_source: human-approval-ticket-or-message
+safe_disposable_confirmed: true
+notes: >
+  DEMO is approved only as a disposable live target for showcase runs and smoke flows.

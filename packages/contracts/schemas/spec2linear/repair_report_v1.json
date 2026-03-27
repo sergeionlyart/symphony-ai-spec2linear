@@ -1,0 +1,149 @@
+{
+  "$defs": {
+    "RepairAttemptV1": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "after_recommendation": {
+          "enum": [
+            "ready_for_live",
+            "needs_review",
+            "blocked"
+          ],
+          "title": "After Recommendation",
+          "type": "string"
+        },
+        "after_score": {
+          "title": "After Score",
+          "type": "integer"
+        },
+        "attempt": {
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "before_recommendation": {
+          "enum": [
+            "ready_for_live",
+            "needs_review",
+            "blocked"
+          ],
+          "title": "Before Recommendation",
+          "type": "string"
+        },
+        "before_score": {
+          "title": "Before Score",
+          "type": "integer"
+        },
+        "finding_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Finding Codes",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "outcome": {
+          "default": "no_change",
+          "enum": [
+            "applied",
+            "skipped",
+            "no_change"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attempt",
+        "action",
+        "before_score",
+        "after_score",
+        "before_recommendation",
+        "after_recommendation"
+      ],
+      "title": "RepairAttemptV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "attempts": {
+      "items": {
+        "$ref": "#/$defs/RepairAttemptV1"
+      },
+      "title": "Attempts",
+      "type": "array"
+    },
+    "escalation_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Escalation Code"
+    },
+    "final_recommendation": {
+      "enum": [
+        "ready_for_live",
+        "needs_review",
+        "blocked"
+      ],
+      "title": "Final Recommendation",
+      "type": "string"
+    },
+    "final_score": {
+      "title": "Final Score",
+      "type": "integer"
+    },
+    "initial_recommendation": {
+      "enum": [
+        "ready_for_live",
+        "needs_review",
+        "blocked"
+      ],
+      "title": "Initial Recommendation",
+      "type": "string"
+    },
+    "initial_score": {
+      "title": "Initial Score",
+      "type": "integer"
+    },
+    "repaired": {
+      "default": false,
+      "title": "Repaired",
+      "type": "boolean"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "initial_recommendation",
+    "final_recommendation",
+    "initial_score",
+    "final_score"
+  ],
+  "title": "RepairReportV1",
+  "type": "object"
+}
